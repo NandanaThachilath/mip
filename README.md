@@ -11,32 +11,37 @@ The implementation is provided in a Kaggle-compatible Jupyter Notebook, which in
 The proposed framework consists of the following components:
 
 ### 1. PVTv2-B2 Backbone
+
 A Pyramid Vision Transformer V2-B2 backbone is implemented to extract hierarchical features at multiple scales. Pretrained ImageNet-1K weights are loaded using the `timm` library when available.
 
 ### 2. Texture-Aware Convolution Layer (TCL)
+
 Texture-aware convolution layers are incorporated into the feature extraction pipeline to capture important textural and morphological characteristics of malaria parasites.
 
 ### 3. Adaptive Spatial Feature Fusion (ASFF)
+
 ASFF combines feature maps from different scales (P3, P4, and P5) using adaptive spatial weights, enabling effective multi-scale feature representation.
 
 ### 4. Lateral Convolution
+
 Lateral convolution layers project and align feature channels between the backbone, fusion modules, and detection head.
 
 ### 5. YOLO Detection Head
+
 The enhanced feature representations are passed to the YOLO detection head for parasite localization and classification.
 
 ## Dataset
 
 The framework supports six classes:
 
-| Class ID | Class |
-|---|---|
-| 0 | Uninfected |
-| 1 | Rings |
-| 2 | Trophozoites |
-| 3 | Schizonts |
-| 4 | Gametocytes |
-| 5 | Leukocytes |
+| Class ID | Class        |
+| -------- | ------------ |
+| 0        | Uninfected   |
+| 1        | Rings        |
+| 2        | Trophozoites |
+| 3        | Schizonts    |
+| 4        | Gametocytes  |
+| 5        | Leukocytes   |
 
 The dataset follows the YOLO annotation format, with separate training, validation, and testing directories.
 
@@ -78,23 +83,23 @@ The notebook follows these major stages:
 
 ## Training Configuration
 
-| Parameter | Configuration |
-|---|---|
-| Backbone | PVTv2-B2 |
-| Pretrained backbone | ImageNet-1K |
-| Detection framework | Ultralytics YOLO |
-| Number of classes | 6 |
-| Number of anchors | 9 |
-| Input image size | 640 × 640 |
-| Batch size | 16 |
-| Epochs | 60 |
-| Optimizer | Adam |
-| Initial learning rate | 0.0001 |
-| Learning rate scheduler | Cosine |
-| Early stopping patience | 20 |
-| Mosaic augmentation | 1.0 |
-| MixUp augmentation | 0.1 |
-| Copy-Paste augmentation | 0.1 |
+| Parameter               | Configuration    |
+| ----------------------- | ---------------- |
+| Backbone                | PVTv2-B2         |
+| Pretrained backbone     | ImageNet-1K      |
+| Detection framework     | Ultralytics YOLO |
+| Number of classes       | 6                |
+| Number of anchors       | 9                |
+| Input image size        | 640 × 640        |
+| Batch size              | 16               |
+| Epochs                  | 60               |
+| Optimizer               | Adam             |
+| Initial learning rate   | 0.0001           |
+| Learning rate scheduler | Cosine           |
+| Early stopping patience | 20               |
+| Mosaic augmentation     | 1.0              |
+| MixUp augmentation      | 0.1              |
+| Copy-Paste augmentation | 0.1              |
 
 The notebook also includes automatic batch-size and image-size reduction when GPU out-of-memory errors occur.
 
@@ -168,8 +173,8 @@ The model uses object detection evaluation metrics available through the Ultraly
 
 - Precision
 - Recall
-- Mean Average Precision at IoU 0.5 (mAP@0.5)
-- Mean Average Precision across IoU thresholds 0.5–0.95 (mAP@0.5:0.95)
+- Mean Average Precision at IoU 0.5 (mAP\@0.5)
+- Mean Average Precision across IoU thresholds 0.5–0.95 (mAP\@0.5:0.95)
 
 ## Key Contributions
 
@@ -180,10 +185,3 @@ The model uses object detection evaluation metrics available through the Ultraly
 - Automated dataset preparation and annotation validation.
 - An integrated training, validation, and testing pipeline.
 
-## Author
-
-**[Your Name]**
-
-## License
-
-This project is intended for academic and research purposes.
